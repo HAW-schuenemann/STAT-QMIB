@@ -2,7 +2,7 @@
 # Author: Jan-Hendrik Schünemann
 # Module: STAT
 # Task: 8 – Classification: Equal Widths vs Equal Frequencies
-# Version: v1.3 (2026-06-02)
+# Version: v1.4 (2026-12-01)
 # Required Dataset: MovieData.rds
 # Required Libraries: dplyr, summarytools, ggplot2
 ############################################################
@@ -133,7 +133,8 @@ freq(df$DECopiesW1_width_manual)
 breaks_quant <- quantile(
   df$DECopiesW1,
   probs = seq(0, 1, length.out = 7),  # also equivalent to seq(0, 1, by = 1/6)
-  na.rm = TRUE
+  na.rm = TRUE,
+  type = 2
 )
 
 # Create classes with equal frequencies
